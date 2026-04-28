@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLOOM | Building Livelihoods, Opportunities & Optimism Multilaterally</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #2D3E2B;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Color Palette */
+        :root {
+            --primary: #2A6B2F;
+            --primary-light: #4A8B4F;
+            --primary-dark: #1E4F22;
+            --secondary: #F4A261;
+            --accent: #E76F51;
+            --light-bg: #F9F7F3;
+            --dark-text: #2D3E2B;
+            --gray-text: #5A6B58;
+            --white: #FFFFFF;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: var(--primary);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+        }
+
+        .logo-tagline {
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: var(--gray-text);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            padding: 80px 0;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--gray-text);
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat h3 {
+            font-size: 32px;
+            color: var(--primary);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray-text);
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        /* Who We Are / About Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .pillar {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .pillar i {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Team Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .team-card {
+            text-align: center;
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-img {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .team-img i {
+            font-size: 80px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .team-card h3 {
+            margin-top: 20px;
+            font-size: 20px;
+        }
+
+        .team-card p {
+            color: var(--gray-text);
+            padding: 0 16px 20px;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            background: var(--primary-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-item i {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        /* News Feed */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--secondary);
+        }
+
+        .news-date {
+            color: var(--secondary);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .news-card h4 {
+            margin: 12px 0;
+            font-size: 20px;
+        }
+
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Articles Link Section */
+        .articles-section {
+            background: var(--light-bg);
+        }
+
+        .articles-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .article-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .article-item h4 {
+            font-size: 18px;
+        }
+
+        /* Contact & Footer */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: white;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-seedling"></i></div>
+            <div>
+                <div class="logo-text">BLOOM</div>
+                <div class="logo-tagline">Building Livelihoods, Opportunities & Optimism Multilaterally</div>
+            </div>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#who-we-are">Who We Are</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#articles">Articles</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div>
+                <h1>Nurturing People and Planet to Thrive Together</h1>
+                <p>Integrating climate action, women & youth empowerment, and community health through evidence-based research and local solutions.</p>
+                <a href="#contact" class="btn">Partner With Us</a>
+                <a href="#about" class="btn btn-outline" style="margin-left: 12px;">Learn More</a>
+                <div class="hero-stats">
+                    <div class="stat"><h3>5+</h3><p>Countries Reached</p></div>
+                    <div class="stat"><h3>10k+</h3><p>Lives Impacted</p></div>
+                    <div class="stat"><h3>100%</h3><p>Community-Led</p></div>
+                </div>
+            </div>
+            <div>
+                <img src="https://placehold.co/500x400/E8F5E9/2A6B2F?text=Bloom+Impact" alt="Bloom Impact" style="width:100%; border-radius: 24px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Are -->
+    <section id="who-we-are">
+        <div class="container">
+            <h2 class="section-title">Who We Are</h2>
+            <div class="about-grid">
+                <div>
+                    <p style="font-size: 18px;">BLOOM is a non-governmental organization dedicated to creating a resilient and equitable future by integrating <strong>climate action, gender equality, youth empowerment, and community health</strong>. We believe these pillars are interconnected and that sustainable change is driven by evidence-based strategies and local voices.</p>
+                    <p style="margin-top: 20px;">Through our research arm, the <strong>BLOOM Observatory</strong>, we conduct surveys and participatory research across various fields — from climate vulnerability mapping to gender impact assessments — ensuring our programs are data-driven and community-owned.</p>
+                </div>
+                <div class="pillars">
+                    <div class="pillar"><i class="fas fa-tree"></i><h4>Climate Action</h4><p>Community-led reforestation & clean energy</p></div>
+                    <div class="pillar"><i class="fas fa-female"></i><h4>Women Empowerment</h4><p>Green entrepreneurship & leadership</p></div>
+                    <div class="pillar"><i class="fas fa-users"></i><h4>Youth Empowerment</h4><p>Innovation labs & green jobs training</p></div>
+                    <div class="pillar"><i class="fas fa-heartbeat"></i><h4>Health & Well-being</h4><p>Clean air, water & nutrition programs</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us (Detailed) -->
+    <section id="about" style="background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-grid">
+                <div>
+                    <h3>Our Mission</h3>
+                    <p>To build resilient communities by nurturing people and planet together through research-driven, locally-led climate, health, and empowerment initiatives.</p>
+                    <h3 style="margin-top: 20px;">Our Vision</h3>
+                    <p>A world where every woman, youth, and community thrives in harmony with nature — with strong local systems and evidence-based action.</p>
+                    <h3 style="margin-top: 20px;">The BLOOM Observatory</h3>
+                    <p>Our dedicated research arm conducts mobile surveys, focus groups, and participatory evaluations. We don’t just implement — we listen, learn, and adapt.</p>
+                </div>
+                <div>
+                    <img src="https://placehold.co/500x350/C8E6C9/2A6B2F?text=Research+in+Action" style="width:100%; border-radius: 20px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Team -->
+    <section id="team">
+        <div class="container">
+            <h2 class="section-title">Our Team</h2>
+            <p class="section-subtitle">Passionate leaders driving change across climate, gender, youth, health, and research.</p>
+            <div class="team-grid">
+                <div class="team-card"><div class="team-img"><i class="fas fa-user-circle"></i></div><h3>Dr. Amina Diallo</h3><p>Executive Director<br>Climate & Gender Specialist</p></div>
+                <div class="team-card"><div class="team-img"><i class="fas fa-user-circle"></i></div><h3>James Ochieng</h3><p>Head of Research, BLOOM Observatory<br>Data & Evaluation Expert</p></div>
+                <div class="team-card"><div class="team-img"><i class="fas fa-user-circle"></i></div><h3>Fatima Bello</h3><p>Youth Programs Lead<br>Green Jobs & Innovation</p></div>
+                <div class="team-card"><div class="team-img"><i class="fas fa-user-circle"></i></div><h3>Dr. Kwame Asante</h3><p>Health & Nutrition Advisor<br>Public Health Specialist</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" style="background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title">Gallery</h2>
+            <p class="section-subtitle">Moments of impact — from the field, research sessions, and community actions.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item"><i class="fas fa-tree"></i> Reforestation<br>🌱</div>
+                <div class="gallery-item"><i class="fas fa-chalkboard-user"></i> Youth Lab<br>💡</div>
+                <div class="gallery-item"><i class="fas fa-hand-holding-heart"></i> Women's Cooperative<br>🤝</div>
+                <div class="gallery-item"><i class="fas fa-clipboard-list"></i> Survey in NE Nigeria<br>📋</div>
+                <div class="gallery-item"><i class="fas fa-solar-panel"></i> Clean Energy Access<br>☀️</div>
+                <div class="gallery-item"><i class="fas fa-seedling"></i> Food Forest Garden<br>🥬</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Feed -->
+    <section id="news">
+        <div class="container">
+            <h2 class="section-title">News Feed</h2>
+            <p class="section-subtitle">Latest updates from BLOOM and our partners.</p>
+            <div class="news-grid">
+                <div class="news-card"><div class="news-date">April 15, 2026</div><h4>BLOOM & Africa Align to Partner in Northeast Nigeria</h4><p>Joint initiative to strengthen local systems for climate-resilient health and livelihoods.</p><a href="#" class="read-more">Read more →</a></div>
+                <div class="news-card"><div class="news-date">April 5, 2026</div><h4>BLOOM Observatory Launches Gender & Climate Survey</h4><p>New research to map women's vulnerability and leadership in climate adaptation.</p><a href="#" class="read-more">Read more →</a></div>
+                <div class="news-card"><div class="news-date">March 20, 2026</div><h4>Youth Innovation Lab Graduates First Cohort</h4><p>30 young changemakers trained in agroecology and digital advocacy.</p><a href="#" class="read-more">Read more →</a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Link -->
+    <section id="articles" class="articles-section">
+        <div class="container">
+            <h2 class="section-title">Articles & Insights</h2>
+            <p class="section-subtitle">Research briefs, opinion pieces, and evidence from the BLOOM Observatory.</p>
+            <div class="articles-list">
+                <div class="article-item"><h4>📄 Strengthening Local Systems: Lessons from Northeast Nigeria</h4><a href="#" class="read-more">Download PDF →</a></div>
+                <div class="article-item"><h4>📄 The Intersection of Climate Change and Women's Health</h4><a href="#" class="read-more">Read →</a></div>
+                <div class="article-item"><h4>📄 Youth Green Jobs: A Roadmap for Africa</h4><a href="#" class="read-more">Read →</a></div>
+                <div class="article-item"><h4>📄 BLOOM Observatory Methodology Brief</h4><a href="#" class="read-more">Download →</a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div>
+                    <h3>Get in Touch</h3>
+                    <p><i class="fas fa-envelope"></i> hello@bloom.org</p>
+                    <p><i class="fas fa-phone"></i> +234 812 345 6789</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Abuja, Nigeria (Regional Hub)</p>
+                    <p><i class="fab fa-linkedin"></i> /company/bloom-ngo</p>
+                    <p><i class="fab fa-twitter"></i> @bloom_ngo</p>
+                </div>
+                <div>
+                    <form>
+                        <input type="text" placeholder="Your Name" style="width:100%; padding:12px; margin-bottom:12px; border-radius:8px; border:1px solid #ccc;">
+                        <input type="email" placeholder="Your Email" style="width:100%; padding:12px; margin-bottom:12px; border-radius:8px; border:1px solid #ccc;">
+                        <textarea placeholder="Message" rows="4" style="width:100%; padding:12px; margin-bottom:12px; border-radius:8px; border:1px solid #ccc;"></textarea>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div><h3>BLOOM</h3><p>Building Livelihoods, Opportunities & Optimism Multilaterally.<br>Nurturing People and Planet to Thrive Together.</p></div>
+            <div class="footer-links"><h4>Quick Links</h4><a href="#home">Home</a><a href="#who-we-are">Who We Are</a><a href="#news">News</a><a href="#articles">Articles</a></div>
+            <div class="footer-links"><h4>Programs</h4><a href="#">Climate Action</a><a href="#">Women Empowerment</a><a href="#">Youth Empowerment</a><a href="#">Health & Research</a></div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 BLOOM. All rights reserved. | Designed for impact.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('mobile-menu');
+    const navLinks = document.getElementById('nav-links');
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+                navLinks.classList.remove('active');
+            }
+        });
+    });
+</script>
+</body>
+</html>
